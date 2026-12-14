@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}後台管理{% endblock %}・澳門校園活動助手</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/admin/admin.css">
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+{% block nav %}
+<nav class="sticky top-0 z-40 bg-slate-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+    <a href="/admin/activities" class="flex items-center gap-2">
+      <span class="w-8 h-8 rounded-lg bg-indigo-500 grid place-items-center font-extrabold">澳</span>
+      <span class="font-bold tracking-tight">校園活動・後台管理</span>
+    </a>
+    {% if current_admin %}
+    <div class="flex items-center gap-4 text-sm">
+      <a href="/admin/activities" class="hover:text-indigo-300">活動管理</a>
+      {% if current_admin.role == 'super' %}
+      <a href="/admin/admins" class="hover:text-indigo-300">賬號管理</a>
+      {% endif %}
+      <span class="text-slate-300">{{ current_admin.username }}（{{ '超級管理員' if current_admin.role == 'super' else current_admin.school }}）</span>
+      <form method="post" action="/admin/logout" class="inline">
+        <button type="submit" class="px-3 py-1 rounded-lg bg-slate-700 hover:bg-slate-600">登出</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</nav>
+{% endblock %}
+
+<main class="max-w-7xl mx-auto px-4 py-8">
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for m in messages %}
+    <div class="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">{{ m }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

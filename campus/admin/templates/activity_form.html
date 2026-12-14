@@ -1,0 +1,95 @@
+{% extends "base_admin.html" %}
+{% block title %}{{ '編輯活動' if activity and activity.get('id') else '新建活動' }}{% endblock %}
+{% block content %}
+{% set a = activity or {} %}
+<h1 class="text-xl font-bold mb-6">{{ '編輯活動' if a.get('id') else '新建活動' }}</h1>
+
+<form method="post" class="bg-white rounded-2xl shadow p-6 space-y-5 max-w-3xl">
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium mb-1">活動名稱 <span class="text-rose-500">*</span></label>
+      <input name="title" type="text" value="{{ a.get('title', '') }}" required
+             class="w-full rounded-xl border border-slate-300 px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">舉辦學校 <span class="text-rose-500">*</span></label>
+      <select name="school" required class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        <option value="">請選擇</option>
+        {% for s in schools %}
+        <option value="{{ s }}" {{ 'selected' if a.get('school') == s else '' }}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">活動時間 <span class="text-rose-500">*</span></label>
+      <input name="date" type="date" value="{{ a.get('date', '') }}" required
+             class="w-full rounded-xl border border-slate-300 px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">類型 <span class="text-rose-500">*</span></label>
+      <select name="category" required class="w-full rounded-xl border border-slate-300 px-3 py-2">
+        <option value="">請選擇</option>
+        {% for c in categories %}
+        <option value="{{ c }}" {{ 'selected' if a.get('category') == c else '' }}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">地點</label>
+      <input name="location" type="text" value="{{ a.get('location', '') }}"
+             class="w-full rounded-xl border border-slate-300 px-3 py-2">
+    </div>
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium mb-1">簡介</label>
+      <textarea name="desc" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2">{{ a.get('desc', '') }}</textarea>
+    </div>
+  </div>
+
+  <details class="rounded-xl border border-slate-200 p-4" {{ 'open' if a.get('organizer') or a.get('longdesc') else '' }}>
+    <summary class="cursor-pointer text-sm font-medium text-slate-600">更多可選欄位</summary>
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">主辦單位</label>
+        <input name="organizer" type="text" value="{{ a.get('organizer', '') }}" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">聯絡方式</label>
+        <input name="contact" type="text" value="{{ a.get('contact', '') }}" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">名額</label>
+        <input name="capacity" type="number" min="0" value="{{ a.get('capacity', '') }}" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">費用</label>
+        <input name="fee" type="text" value="{{ a.get('fee', '') }}" placeholder="免費" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">報名截止</label>
+        <input name="deadline" type="date" value="{{ a.get('deadline', '') }}" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">封面圖名（static/img 下檔名）</label>
+        <input name="image" type="text" value="{{ a.get('image', '') }}" placeholder="hero" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium mb-1">標籤（以 | 分隔）</label>
+        <input name="tags" type="text" value="{{ a.get('tags', '') }}" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium mb-1">流程（以 | 分隔）</label>
+        <input name="agenda" type="text" value="{{ a.get('agenda', '') }}" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium mb-1">詳細介紹（每行一段）</label>
+        <textarea name="longdesc" rows="4" class="w-full rounded-xl border border-slate-300 px-3 py-2">{{ a.get('longdesc', '') }}</textarea>
+      </div>
+    </div>
+  </details>
+
+  <div class="flex items-center gap-3">
+    <button type="submit" class="rounded-xl bg-indigo-600 text-white px-5 py-2 font-semibold hover:bg-indigo-700">保存</button>
+    <a href="/admin/activities" class="text-slate-500 hover:underline">返回列表</a>
+  </div>
+</form>
+{% endblock %}

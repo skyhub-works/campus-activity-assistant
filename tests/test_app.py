@@ -1,19 +1,4 @@
-import pytest
-
-import app as appmod
-import models
-
-
-@pytest.fixture(autouse=True)
-def _db(tmp_path, monkeypatch):
-    monkeypatch.setattr(models, "DB", str(tmp_path / "test.db"))
-    models.init_db()
-
-
-@pytest.fixture
-def client():
-    appmod.app.config["TESTING"] = True
-    return appmod.app.test_client()
+# 前台基線測試：fixtures（_db／client）由 tests/conftest.py 提供，斷言與重構前一致。
 
 
 def test_index_renders(client):
