@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澳門校園活動助手</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<nav class="bg-indigo-600 text-white">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <span class="font-bold text-lg">澳門校園活動助手</span>
+    <span class="text-indigo-200 text-sm">Campus Activity Hub</span>
+  </div>
+</nav>
+<header class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white">
+  <div class="max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold mb-2">發現澳門高校精彩活動</h1>
+    <p class="text-indigo-100">搜索、瀏覽、收藏感興趣的校園活動。</p>
+  </div>
+</header>
+<main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
+  <form method="get" action="/" class="bg-white rounded-xl shadow p-4 mb-6 grid gap-3 md:grid-cols-4">
+    <input name="q" value="{{ q }}" placeholder="關鍵詞搜索…" class="border rounded-lg px-3 py-2 md:col-span-2">
+    <select name="school" class="border rounded-lg px-3 py-2">
+      <option value="">全部學校</option>
+      {% for s in schools %}<option value="{{ s }}" {% if s==school %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+    <select name="category" class="border rounded-lg px-3 py-2">
+      <option value="">全部類型</option>
+      {% for c in categories %}<option value="{{ c }}" {% if c==category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    <button class="bg-indigo-600 text-white rounded-lg px-4 py-2 md:col-span-4">查詢</button>
+  </form>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {% for r in rows %}
+    <article class="bg-white rounded-xl shadow overflow-hidden flex flex-col">
+      <div class="h-24 bg-gradient-to-br from-indigo-500 to-violet-500 flex items-end p-3">
+        <span class="bg-white/20 text-white text-xs px-2 py-1 rounded">{{ r[4] }}</span>
+      </div>
+      <div class="p-4 flex-1 flex flex-col">
+        <h2 class="font-bold text-lg mb-1">{{ r[2] }}</h2>
+        <p class="text-sm text-slate-500 mb-1">{{ r[1] }}</p>
+        <p class="text-sm text-slate-500 mb-3">{{ r[3] }} · {{ r[5] }}</p>
+        <div class="mt-auto flex items-center justify-between">
+          <a href="/activity/{{ r[0] }}" class="text-indigo-600 text-sm font-medium">詳情 →</a>
+          <button class="fav text-2xl leading-none text-slate-300" data-id="{{ r[0] }}" aria-label="收藏">♥</button>
+        </div>
+      </div>
+    </article>
+    {% else %}
+    <p class="text-slate-500 col-span-full">沒有符合條件的活動。</p>
+    {% endfor %}
+  </div>
+</main>
+<footer class="bg-slate-800 text-slate-300 text-sm">
+  <div class="max-w-6xl mx-auto px-4 py-4">澳門校園活動助手・演示系統（脫敏數據）</div>
+</footer>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
