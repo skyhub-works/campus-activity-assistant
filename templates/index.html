@@ -61,7 +61,7 @@
     {% for r in rows %}
     <article class="card-hover bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col">
       <div class="relative h-44 overflow-hidden">
-        <img src="/static/img/{{ cat_img[r[4]] }}.jpg" alt="{{ r[2] }}" class="h-full w-full object-cover">
+        <img src="/static/img/{{ r[7] }}.jpg" alt="{{ r[2] }}" class="h-full w-full object-cover">
         <span class="absolute top-3 left-3 bg-white/90 backdrop-blur text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-full">{{ r[4] }}</span>
         <button class="fav absolute top-3 right-3 w-9 h-9 grid place-items-center rounded-full bg-white/90 backdrop-blur text-slate-400 hover:text-rose-500" data-id="{{ r[0] }}" aria-label="收藏">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
