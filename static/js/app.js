@@ -2,12 +2,14 @@
 const favs = new Set();
 function render() {
   document.querySelectorAll(".fav").forEach((btn) => {
-    const id = btn.dataset.id;
-    const on = favs.has(id);
-    btn.classList.toggle("text-rose-500", on);
-    btn.classList.toggle("text-slate-300", !on && btn.classList.contains("text-2xl"));
-    if (btn.tagName === "BUTTON" && !btn.classList.contains("text-2xl")) {
+    const on = favs.has(btn.dataset.id);
+    if (btn.querySelector("svg")) {
+      btn.classList.toggle("text-rose-500", on);
+      btn.classList.toggle("text-slate-300", !on);
+    } else {
       btn.textContent = on ? "已收藏" : "收藏活動";
+      btn.classList.toggle("bg-rose-500", on);
+      btn.classList.toggle("bg-indigo-600", !on);
     }
   });
 }

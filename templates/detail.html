@@ -5,27 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ a[2] }}・澳門校園活動助手</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/site.css">
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-<nav class="bg-indigo-600 text-white">
-  <div class="max-w-3xl mx-auto px-4 py-3"><a href="/" class="font-bold">← 返回活動列表</a></div>
+<body class="bg-slate-50 text-slate-800 antialiased">
+<nav class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-slate-200">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2">
+      <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white grid place-items-center font-extrabold">澳</span>
+      <span class="font-bold text-lg tracking-tight">澳門校園活動助手</span>
+    </a>
+    <a href="/" class="text-sm font-medium text-indigo-600 hover:text-indigo-700">← 返回活動列表</a>
+  </div>
 </nav>
-<main class="max-w-3xl mx-auto px-4 py-8 flex-1 w-full">
-  <article class="bg-white rounded-xl shadow overflow-hidden">
-    <div class="h-32 bg-gradient-to-br from-indigo-500 to-violet-500 flex items-end p-4">
-      <span class="bg-white/20 text-white text-sm px-2 py-1 rounded">{{ a[4] }}</span>
-    </div>
-    <div class="p-6">
-      <h1 class="text-2xl font-bold mb-2">{{ a[2] }}</h1>
-      <p class="text-slate-500 mb-1">{{ a[1] }}</p>
-      <p class="text-slate-500 mb-4">{{ a[3] }} · {{ a[5] }}</p>
-      <p class="mb-6">{{ a[6] }}</p>
-      <button class="fav bg-indigo-600 text-white rounded-lg px-4 py-2" data-id="{{ a[0] }}">收藏活動</button>
-    </div>
+
+<header class="relative isolate overflow-hidden">
+  <img src="/static/img/{{ img }}.jpg" alt="{{ a[2] }}" class="absolute inset-0 -z-10 h-full w-full object-cover">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-slate-900/90 via-slate-900/50 to-slate-900/20"></div>
+  <div class="max-w-5xl mx-auto px-4 pt-24 pb-10 text-white">
+    <span class="inline-block bg-indigo-500/90 text-xs font-semibold px-3 py-1 rounded-full mb-3">{{ a[4] }}</span>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">{{ a[2] }}</h1>
+    <p class="text-slate-200">{{ a[1] }} · {{ a[3] }}</p>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8">
+  <article class="md:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+    <h2 class="font-bold text-lg mb-3">活動介紹</h2>
+    <p class="text-slate-600 leading-relaxed mb-6">{{ a[6] }}</p>
+    <button class="fav px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold" data-id="{{ a[0] }}">收藏活動</button>
   </article>
+  <aside class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 h-fit">
+    <h2 class="font-bold text-lg mb-4">活動資訊</h2>
+    <dl class="space-y-3 text-sm">
+      <div class="flex justify-between"><dt class="text-slate-500">舉辦學校</dt><dd class="font-medium">{{ a[1] }}</dd></div>
+      <div class="flex justify-between"><dt class="text-slate-500">日期</dt><dd class="font-medium">{{ a[3] }}</dd></div>
+      <div class="flex justify-between"><dt class="text-slate-500">地點</dt><dd class="font-medium">{{ a[5] }}</dd></div>
+      <div class="flex justify-between"><dt class="text-slate-500">類型</dt><dd class="font-medium">{{ a[4] }}</dd></div>
+      <div class="flex justify-between"><dt class="text-slate-500">狀態</dt><dd class="font-medium text-emerald-600">已發布</dd></div>
+    </dl>
+  </aside>
 </main>
-<footer class="bg-slate-800 text-slate-300 text-sm">
-  <div class="max-w-3xl mx-auto px-4 py-4">澳門校園活動助手・演示系統（脫敏數據）</div>
+
+{% if related %}
+<section class="max-w-5xl mx-auto px-4 pb-12">
+  <h2 class="font-bold text-lg mb-4">同類型活動</h2>
+  <div class="grid gap-5 sm:grid-cols-3">
+    {% for r in related %}
+    <a href="/activity/{{ r[0] }}" class="card-hover bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
+      <img src="/static/img/{{ cat_img[r[4]] }}.jpg" alt="{{ r[2] }}" class="h-28 w-full object-cover">
+      <div class="p-4"><h3 class="font-semibold text-sm clamp-2">{{ r[2] }}</h3><p class="text-xs text-slate-500 mt-1">{{ r[3] }}</p></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<footer class="bg-slate-900 text-slate-400 text-sm">
+  <div class="max-w-5xl mx-auto px-4 py-6">© 2026 澳門校園活動助手・演示系統（脫敏數據）</div>
 </footer>
 <script src="/static/js/app.js"></script>
 </body>
