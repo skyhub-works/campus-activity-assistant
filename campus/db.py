@@ -1,10 +1,11 @@
 import os
 import sqlite3
+from datetime import datetime
 
-DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.db")
+from werkzeug.security import generate_password_hash
 
-SCHOOLS = ["澳門大學", "澳門理工大學", "澳門旅遊大學", "澳門城市大學"]
-CATEGORIES = ["學術講座", "文藝演出", "體育賽事", "就業招聘", "社團活動"]
+# 唯一 DB 路徑常量：指向 repo root 的 data.db（與重構前行為一致）
+DB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data.db")
 
 # (school,title,date,category,location,desc,status,image,organizer,contact,capacity,registered,fee,deadline,tags,agenda,longdesc)
 SEED = [
@@ -49,13 +50,25 @@ SEED = [
 COLS = ("school,title,date,category,location,desc,status,image,organizer,contact,"
         "capacity,registered,fee,deadline,tags,agenda,longdesc")
 
+# 預設管理員種子：1 super＋每校 1 normal；預設密碼僅供演示，上線前必須修改（見 README）
+DEFAULT_ADMIN_PASSWORD = "admin123"
+ADMIN_SEED = [
+    ("admin", "super", None),
+    ("um_admin", "normal", "澳門大學"),
+    ("mpu_admin", "normal", "澳門理工大學"),
+    ("utm_admin", "normal", "澳門旅遊大學"),
+    ("cityu_admin", "normal", "澳門城市大學"),
+]
+
 
 def _conn():
     return sqlite3.connect(DB)
 
 
 def init_db():
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with _conn() as c:
+        c.execute("BEGIN")  # 建表／加欄／回填／種子全部在單事務，失敗即回滾
         c.execute(
             "CREATE TABLE IF NOT EXISTS activities ("
             "id INTEGER PRIMARY KEY AUTOINCREMENT, school TEXT, title TEXT, date TEXT, "
@@ -63,32 +76,27 @@ def init_db():
             "contact TEXT, capacity INTEGER, registered INTEGER, fee TEXT, deadline TEXT, "
             "tags TEXT, agenda TEXT, longdesc TEXT)"
         )
+        # 冪等遷移：舊庫缺 created_at 時加欄並以當前時間回填存量行
+        cols = [r[1] for r in c.execute("PRAGMA table_info(activities)")]
+        if "created_at" not in cols:
+            c.execute("ALTER TABLE activities ADD COLUMN created_at TEXT")
+            c.execute("UPDATE activities SET created_at=? WHERE created_at IS NULL", (now,))
         if c.execute("SELECT COUNT(*) FROM activities").fetchone()[0] == 0:
-            c.executemany(f"INSERT INTO activities ({COLS}) VALUES ({','.join('?'*17)})", SEED)
-
-
-def query_activities(q=None, school=None, category=None):
-    sql = ("SELECT id,school,title,date,category,location,desc,image FROM activities "
-           "WHERE status='published'")
-    args = []
-    if q:
-        sql += " AND (title LIKE ? OR desc LIKE ?)"
-        args += [f"%{q}%", f"%{q}%"]
-    if school:
-        sql += " AND school=?"
-        args.append(school)
-    if category:
-        sql += " AND category=?"
-        args.append(category)
-    sql += " ORDER BY date DESC, id DESC"
-    with _conn() as c:
-        return c.execute(sql, args).fetchall()
-
-
-def get_activity(aid):
-    with _conn() as c:
-        return c.execute(
-            "SELECT id,school,title,date,category,location,desc,status,image,organizer,contact,"
-            "capacity,registered,fee,deadline,tags,agenda,longdesc "
-            "FROM activities WHERE id=? AND status='published'", (aid,)
-        ).fetchone()
+            c.executemany(
+                f"INSERT INTO activities ({COLS},created_at) VALUES ({','.join('?'*18)})",
+                [row + (now,) for row in SEED],
+            )
+        c.execute(
+            "CREATE TABLE IF NOT EXISTS admins ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, password_hash TEXT, "
+            "role TEXT CHECK(role IN ('super','normal')), school TEXT, "
+            "is_active INTEGER DEFAULT 1, created_at TEXT)"
+        )
+        # 僅表空時種入，不覆蓋已改密碼／已停用狀態
+        if c.execute("SELECT COUNT(*) FROM admins").fetchone()[0] == 0:
+            c.executemany(
+                "INSERT INTO admins (username,password_hash,role,school,is_active,created_at) "
+                "VALUES (?,?,?,?,1,?)",
+                [(u, generate_password_hash(DEFAULT_ADMIN_PASSWORD), r, s, now)
+                 for u, r, s in ADMIN_SEED],
+            )

@@ -1,0 +1,46 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe"
+    },
+    "runId": "add-admin-backend",
+    "actionId": "add-admin-backend:27",
+    "attempt": 1,
+    "inputHash": "6ac21e7671a0ed9182f5c04a30b38d3a9369a141587e5eb75a1cfeea5755c1b9",
+    "claimToken": "portable-bcfb6d4873cf36dc8f7c57dd2def6cf78a99964c8b9a571aa73dd450e5ca57db"
+  },
+  "activeRef": "docs/openspec/changes/add-admin-backend",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-14-add-admin-backend",
+  "stateRef": "docs/openspec/changes/archive/2026-12-14-add-admin-backend/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/design.md",
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/proposal.md",
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/specs/activity-management/spec.md",
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/specs/admin-auth/spec.md",
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/specs/admin-authorization/spec.md",
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/tasks.md",
+    "docs/openspec/changes/archive/2026-12-14-add-admin-backend/walkthrough.html",
+    "docs/openspec/specs/activity-management/spec.md",
+    "docs/openspec/specs/admin-auth/spec.md",
+    "docs/openspec/specs/admin-authorization/spec.md",
+    "docs/superpowers/plans/2026-12-14-add-admin-backend.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/add-admin-backend/.comet/archive-requirements.json",
+    "docs/openspec/changes/add-admin-backend/.comet/handoff/brainstorm-summary.md",
+    "docs/openspec/changes/add-admin-backend/.openspec.yaml",
+    "docs/openspec/changes/add-admin-backend/design.md",
+    "docs/openspec/changes/add-admin-backend/proposal.md",
+    "docs/openspec/changes/add-admin-backend/specs/activity-management/spec.md",
+    "docs/openspec/changes/add-admin-backend/specs/admin-auth/spec.md",
+    "docs/openspec/changes/add-admin-backend/specs/admin-authorization/spec.md",
+    "docs/openspec/changes/add-admin-backend/tasks.md",
+    "docs/openspec/changes/add-admin-backend/walkthrough.html"
+  ]
+}

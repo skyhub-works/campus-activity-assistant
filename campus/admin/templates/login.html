@@ -1,0 +1,30 @@
+{% extends "base_admin.html" %}
+{% block title %}管理員登錄{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto mt-16">
+  <div class="bg-white rounded-2xl shadow p-8">
+    <div class="flex items-center gap-2 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white grid place-items-center font-extrabold">澳</span>
+      <div>
+        <h1 class="font-bold text-lg">校園活動助手・後台管理</h1>
+        <p class="text-sm text-slate-500">請使用管理員賬號登錄</p>
+      </div>
+    </div>
+    <form method="post" action="/admin/login" class="space-y-4">
+      <div>
+        <label for="username" class="block text-sm font-medium mb-1">賬號</label>
+        <input id="username" name="username" type="text" required autofocus
+               class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-medium mb-1">密碼</label>
+        <input id="password" name="password" type="password" required
+               class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      </div>
+      <button type="submit" class="w-full rounded-xl bg-indigo-600 text-white py-2 font-semibold hover:bg-indigo-700">登錄</button>
+    </form>
+    <p class="mt-4 text-center text-sm"><a href="/" class="text-indigo-600 hover:underline">返回前台首頁</a></p>
+  </div>
+</div>
+{% endblock %}
