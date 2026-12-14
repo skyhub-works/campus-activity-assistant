@@ -38,3 +38,5 @@ python app.py           # http://127.0.0.1:5001
 
 ## 分支
 main＝基線；Stage 1 開 feature branch 跑 Comet，push→PR→merge→CI/CD。
+## Staging
+https://campus-activity-assistant-staging.onrender.com
