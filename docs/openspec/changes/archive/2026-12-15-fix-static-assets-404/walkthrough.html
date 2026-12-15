@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>变更说明 · 修復 Issue#4（BUG-02）：包結構重構後靜態資源全部 404。根因為 create_app() 用 Flask(__name__) 使 static_folder 缺省指向不存在的 campus/static；顯式指向項目根 static/ 後，圖片/CSS/JS 恢復 200。TDD 先紅後綠，全量 62 測試綠（原 57 不破壞）。</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #fafbfc;
+  --ink: #202a35;
+  --muted: #566575;
+  --line: #dbe2e8;
+  --accent: #245b85;
+  --highlight: #edf3f7;
+  --hover: #e9eef3;
+  --code-bg: #edf0f4;
+  --code-ink: #263443;
+  --success: #236d4f;
+  --failure: #a83131;
+  --text: 15px;
+  --small: 13px;
+  --label: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #181d23;
+    --ink: #e4eaf0;
+    --muted: #a4b1be;
+    --line: #35404b;
+    --accent: #94c6ec;
+    --highlight: #222e39;
+    --hover: #27323d;
+    --code-bg: #10161d;
+    --code-ink: #e0e8f0;
+    --success: #8ed8b5;
+    --failure: #ffb0a8;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: var(--text)/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1040px; margin: auto; padding: 32px 32px 48px; }
+.eyebrow { color: var(--accent); font-size: var(--label); font-weight: 500; letter-spacing: .08em; }
+h1 { margin: 8px 0 12px; max-width: 32em; font-size: 28px; font-weight: 500; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+h3 { margin: 0 0 4px; color: var(--muted); font-size: var(--label); font-weight: 500; }
+p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+strong { font-weight: 500; }
+.meta { margin-bottom: 24px; color: var(--muted); font-size: var(--small); overflow-wrap: anywhere; }
+.meta p + p { margin-top: 2px; }
+article { padding: 20px 0 12px; border-top: 1px solid var(--line); }
+article header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.number { color: var(--muted); font: var(--label)/1.5 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.comparison section { min-width: 0; padding: 12px; }
+.after { background: var(--highlight); border-radius: 4px; }
+.after h3 { color: var(--accent); }
+.reason { margin-top: 12px; font-size: var(--small); color: var(--muted); }
+.reason strong { margin-right: 8px; color: var(--ink); }
+summary { min-height: 44px; padding: 10px 4px; cursor: pointer; font-size: var(--small); font-weight: 500; border-radius: 4px; }
+summary:hover { background: var(--hover); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.count, .tag { color: var(--muted); font-size: var(--label); font-weight: 400; }
+.count { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.file { min-width: 0; padding: 0 0 16px; scroll-margin-top: 20px; }
+.file:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+.file-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.file-heading code { min-width: 0; font-size: var(--small); overflow-wrap: anywhere; }
+.tag { white-space: nowrap; }
+pre { margin: 8px 0 0; padding: 12px 16px; overflow: auto; background: var(--code-bg); color: var(--code-ink); border-radius: 4px; font: var(--small)/1.65 ui-monospace, Consolas, monospace; tab-size: 2; }
+footer { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+footer h2 { margin-bottom: 8px; }
+.check { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.status { padding-top: 2px; font-size: var(--label); font-weight: 500; }
+.passed { color: var(--success); }
+.failed { color: var(--failure); }
+.not-run, .unknown { color: var(--muted); }
+.check p { margin-top: 2px; color: var(--muted); font-size: var(--small); }
+.more { border-top: 1px solid var(--line); }
+.more > summary { padding-block: 12px; }
+.diagram { margin: 0; padding: 20px 0; border-top: 1px solid var(--line); }
+.diagram figcaption { margin-bottom: 12px; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
+.diagram-svg { display: block; max-width: 100%; height: auto; margin: auto; overflow: visible; font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.diagram-svg text { fill: var(--ink); }
+.diagram-edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.diagram-svg marker path { fill: var(--muted); }
+.diagram-edge-label { fill: var(--page); }
+.diagram-svg .diagram-edge-text { fill: var(--muted); font-size: 12px; }
+.diagram-node rect { fill: var(--page); stroke: var(--line); stroke-width: 1.5; }
+.diagram-node.modified rect { fill: var(--highlight); stroke: var(--accent); }
+.diagram-node.added rect { stroke: var(--success); }
+.diagram-node.deleted rect { stroke: var(--failure); stroke-dasharray: 4 3; }
+.diagram-svg .diagram-kind { fill: var(--muted); font-size: 11px; }
+.diagram-node[href] { cursor: pointer; }
+.diagram-node[href]:hover rect, .diagram-node[href]:focus-visible rect { stroke: var(--accent); stroke-width: 2.5; }
+.diagram-node[href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.diagram-hint { margin-top: 12px; color: var(--muted); font-size: var(--small); text-align: center; }
+.diagram-comparison { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.diagram-comparison > section { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 4px; }
+.diagram-comparison > section > h3 { margin-bottom: 12px; }
+.diagram-compact { display: none; }
+@media (max-width: 999px) {
+  .diagram-wide { display: none; }
+  .diagram-compact { display: block; }
+}
+@media (max-width: 640px) {
+  main { padding: 24px 16px 32px; }
+  h1 { font-size: 24px; }
+  .meta { margin-bottom: 20px; }
+  article { padding-top: 16px; }
+  article header { gap: 8px; }
+  .comparison { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .check { grid-template-columns: 60px minmax(0, 1fr); gap: 8px; }
+  pre { padding: 12px; }
+  .diagram-comparison { grid-template-columns: minmax(0,1fr); }
+  .diagram-comparison > section { padding: 12px 0; border: 0; }
+}
+</style></head><body><main><div class="eyebrow">COMET / 变更说明</div><h1>修復 Issue#4（BUG-02）：包結構重構後靜態資源全部 404。根因為 create_app() 用 Flask(__name__) 使 static_folder 缺省指向不存在的 campus/static；顯式指向項目根 static/ 後，圖片/CSS/JS 恢復 200。TDD 先紅後綠，全量 62 測試綠（原 57 不破壞）。</h1><div class="meta"><p>比较范围 · 比較範圍：main e8a87e9（PR #3 合併後基線）→ 當前 fix/static-assets-404 工作區。實現改動僅 campus/__init__.py＋新測試文件；不含工具腳手架與流程產物。staging 實際部署效果待用戶合併後由 CI 觸發驗證。</p><p>生成时间 · 2026-12-15T01:43:31.964Z</p></div><figure class="diagram"><figcaption>靜態請求路徑（修復後）</figcaption><div class="diagram-wide"><svg class="diagram-svg" width="624" height="136" viewBox="0 0 624 136" role="group" aria-labelledby="walkthrough-diagram-0-wide-title walkthrough-diagram-0-wide-description"><title id="walkthrough-diagram-0-wide-title">靜態請求路徑（修復後）</title><desc id="walkthrough-diagram-0-wide-description">GET /static/img/hero.jpg → Flask static 路由（static_url_path=/static）; Flask static 路由（static_url_path=/static） → 項目根 static/（顯式 static_folder）; 項目根 static/（顯式 static_folder） → 200 返回資源</desc><defs><marker id="walkthrough-diagram-0-wide-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z"/></marker></defs><path class="diagram-edge" d="M 132 68 C 152 68, 152 68, 169 68" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><path class="diagram-edge" d="M 292 68 C 312 68, 312 68, 329 68" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><path class="diagram-edge" d="M 452 68 C 472 68, 472 68, 489 68" marker-end="url(#walkthrough-diagram-0-wide-arrow)"/><g class="diagram-node "><rect x="12" y="12" width="120" height="112" rx="5"/><text class="" x="72" y="54" text-anchor="middle"><tspan x="72" dy="0">GET</tspan><tspan x="72" dy="18">/static/img/h</tspan><tspan x="72" dy="18">ero.jpg</tspan></text></g><a class="diagram-node modified" href="#walkthrough-file-0-0" aria-label="Flask static 路由（static_url_path=/static） · campus/__init__.py:8"><rect x="172" y="12" width="120" height="112" rx="5"/><text class="diagram-kind" x="232" y="29" text-anchor="middle"><tspan x="232" dy="0">修改</tspan></text><text class="" x="232" y="47" text-anchor="middle"><tspan x="232" dy="0">Flask static</tspan><tspan x="232" dy="18">路由（static_u</tspan><tspan x="232" dy="18">rl_path=/stat</tspan><tspan x="232" dy="18">ic）</tspan></text></a><a class="diagram-node modified" href="#walkthrough-file-0-0" aria-label="項目根 static/（顯式 static_folder） · campus/__init__.py:8"><rect x="332" y="12" width="120" height="112" rx="5"/><text class="diagram-kind" x="392" y="29" text-anchor="middle"><tspan x="392" dy="0">修改</tspan></text><text class="" x="392" y="47" text-anchor="middle"><tspan x="392" dy="0">項目根</tspan><tspan x="392" dy="18">static/（顯式</tspan><tspan x="392" dy="18">static_folder</tspan><tspan x="392" dy="18">）</tspan></text></a><g class="diagram-node "><rect x="492" y="12" width="120" height="112" rx="5"/><text class="" x="552" y="72" text-anchor="middle"><tspan x="552" dy="0">200 返回資源</tspan></text></g></svg></div><div class="diagram-compact"><svg class="diagram-svg" width="272" height="652" viewBox="0 0 272 652" role="group" aria-labelledby="walkthrough-diagram-0-compact-title walkthrough-diagram-0-compact-description"><title id="walkthrough-diagram-0-compact-title">靜態請求路徑（修復後）</title><desc id="walkthrough-diagram-0-compact-description">GET /static/img/hero.jpg → Flask static 路由（static_url_path=/static）; Flask static 路由（static_url_path=/static） → 項目根 static/（顯式 static_folder）; 項目根 static/（顯式 static_folder） → 200 返回資源</desc><defs><marker id="walkthrough-diagram-0-compact-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 8 4 L 0 8 z"/></marker></defs><path class="diagram-edge" d="M 136 142 C 136 160, 136 160, 136 175" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><path class="diagram-edge" d="M 136 308 C 136 326, 136 326, 136 341" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><path class="diagram-edge" d="M 136 474 C 136 492, 136 492, 136 507" marker-end="url(#walkthrough-diagram-0-compact-arrow)"/><g class="diagram-node "><rect x="80" y="12" width="112" height="130" rx="5"/><text class="" x="136" y="63" text-anchor="middle"><tspan x="136" dy="0">GET</tspan><tspan x="136" dy="18">/static/img/</tspan><tspan x="136" dy="18">hero.jpg</tspan></text></g><a class="diagram-node modified" href="#walkthrough-file-0-0" aria-label="Flask static 路由（static_url_path=/static） · campus/__init__.py:8"><rect x="80" y="178" width="112" height="130" rx="5"/><text class="diagram-kind" x="136" y="195" text-anchor="middle"><tspan x="136" dy="0">修改</tspan></text><text class="" x="136" y="213" text-anchor="middle"><tspan x="136" dy="0">Flask</tspan><tspan x="136" dy="18">static</tspan><tspan x="136" dy="18">路由（static_</tspan><tspan x="136" dy="18">url_path=/st</tspan><tspan x="136" dy="18">atic）</tspan></text></a><a class="diagram-node modified" href="#walkthrough-file-0-0" aria-label="項目根 static/（顯式 static_folder） · campus/__init__.py:8"><rect x="80" y="344" width="112" height="130" rx="5"/><text class="diagram-kind" x="136" y="361" text-anchor="middle"><tspan x="136" dy="0">修改</tspan></text><text class="" x="136" y="379" text-anchor="middle"><tspan x="136" dy="0">項目根</tspan><tspan x="136" dy="18">static/（顯式</tspan><tspan x="136" dy="18"> static_fold</tspan><tspan x="136" dy="18">er）</tspan></text></a><g class="diagram-node "><rect x="80" y="510" width="112" height="130" rx="5"/><text class="" x="136" y="579" text-anchor="middle"><tspan x="136" dy="0">200 返回資源</tspan></text></g></svg></div><p class="diagram-hint">点击带链接的节点查看相关代码。</p></figure><article><header><span class="number">01</span><h2>靜態資源 404 根因修復（Issue#4）</h2></header><div class="comparison"><section><h3>原来</h3><p>Flask(__name__) 的 root_path 為 campus/ 包目錄，缺省 static_folder=campus/static（不存在）；頂層 static/ 不被服務，staging 與本地全部 /static/... 請求 404，頁面圖片/樣式/腳本缺失</p></section><section class="after"><h3>现在</h3><p>create_app() 顯式 static_folder 指向項目根 static/（__file__ 推導絕對路徑，與 cwd 無關）＋static_url_path=&quot;/static&quot;；模板引用零改動，圖片/CSS/JS 恢復 200</p></section></div><p class="reason"><strong>原因</strong> 單文件 app.py 遷入 campus/ 包後，Flask 缺省靜態目錄的隱式約定失效；顯式聲明消除對包位置的依賴</p><details><summary>查看文件和关键代码 <span class="count">2</span></summary><div class="file" id="walkthrough-file-0-0"><div class="file-heading"><span class="tag">修改</span><code>campus/__init__.py:8</code></div><pre><code>app = Flask(
+    __name__,
+    static_folder=os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), &quot;static&quot;
+    ),
+    static_url_path=&quot;/static&quot;,
+)</code></pre></div><div class="file" id="walkthrough-file-0-1"><div class="file-heading"><span class="tag">新增</span><code>tests/test_static_assets.py</code></div><pre><code>5 條常駐回歸：hero.jpg 200 且響應體非空、site.css 200、app.js 200、不存在資源 404、static_folder 指向項目根且目錄存在（根因消除斷言）</code></pre></div></details></article><footer><h2>实际验证</h2><div class="check"><span class="status passed">通过</span><div><strong>Builder 自檢（TDD）</strong><p>RED：python -m pytest tests/test_static_assets.py -q → 4 failed, 1 passed（3 資源 404 復現＋static_folder 指向 campus\static 根因實證）；GREEN：修復後全量 python -m pytest -q → 62 passed in 35.29s（原 57 全保留＋5 新回歸）。中途一次 1 failed 為測試期望 dirname 層數筆誤，修正測試後全綠（實現未變）</p></div></div><div class="check"><span class="status passed">通过</span><div><strong>Runtime 檢查</strong><p>comet guard fix-static-assets-404 verify --report --apply --checks：exitCode=0，verifyResult=pass，phase=archive；openspec validate：valid；tasks 3/3；根因消除實測 app.static_folder=項目根 static（目錄存在）</p></div></div><div class="check"><span class="status not-run">未执行</span><div><strong>獨立驗收</strong><p>review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實 TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於驗證報告。staging 部署效果待用戶合併後 CI 驗證</p></div></div></footer></main><template id="walkthrough-data">eyJzdW1tYXJ5Ijoi5L+u5b6pIElzc3VlIzTvvIhCVUctMDLvvInvvJrljIXntZDmp4vph43mp4vlvozpnZzmhYvos4fmupDlhajpg6ggNDA044CC5qC55Zug54K6IGNyZWF0ZV9hcHAoKSDnlKggRmxhc2soX19uYW1lX18pIOS9vyBzdGF0aWNfZm9sZGVyIOe8uuecgeaMh+WQkeS4jeWtmOWcqOeahCBjYW1wdXMvc3RhdGlj77yb6aGv5byP5oyH5ZCR6aCF55uu5qC5IHN0YXRpYy8g5b6M77yM5ZyW54mHL0NTUy9KUyDmgaLlvqkgMjAw44CCVEREIOWFiOe0heW+jOe2oO+8jOWFqOmHjyA2MiDmuKzoqabntqDvvIjljp8gNTcg5LiN56C05aOe77yJ44CCIiwic2NvcGUiOiLmr5TovIPnr4TlnI3vvJptYWluIGU4YTg3ZTnvvIhQUiAjMyDlkIjkvbXlvozln7rnt5rvvInihpIg55W25YmNIGZpeC9zdGF0aWMtYXNzZXRzLTQwNCDlt6XkvZzljYDjgILlr6bnj77mlLnli5Xlg4UgY2FtcHVzL19faW5pdF9fLnB577yL5paw5ris6Kmm5paH5Lu277yb5LiN5ZCr5bel5YW36IWz5omL5p626IiH5rWB56iL55Si54mp44CCc3RhZ2luZyDlr6bpmpvpg6jnvbLmlYjmnpzlvoXnlKjmiLblkIjkvbXlvoznlLEgQ0kg6Ke455m86amX6K2J44CCIiwiY2hhbmdlcyI6W3sidGl0bGUiOiLpnZzmhYvos4fmupAgNDA0IOagueWboOS/ruW+qe+8iElzc3VlIzTvvIkiLCJiZWZvcmUiOiJGbGFzayhfX25hbWVfXykg55qEIHJvb3RfcGF0aCDngrogY2FtcHVzLyDljIXnm67pjITvvIznvLrnnIEgc3RhdGljX2ZvbGRlcj1jYW1wdXMvc3RhdGlj77yI5LiN5a2Y5Zyo77yJ77yb6aCC5bGkIHN0YXRpYy8g5LiN6KKr5pyN5YuZ77yMc3RhZ2luZyDoiIfmnKzlnLDlhajpg6ggL3N0YXRpYy8uLi4g6KuL5rGCIDQwNO+8jOmggemdouWclueJhy/mqKPlvI8v6IWz5pys57y65aSxIiwiYWZ0ZXIiOiJjcmVhdGVfYXBwKCkg6aGv5byPIHN0YXRpY19mb2xkZXIg5oyH5ZCR6aCF55uu5qC5IHN0YXRpYy/vvIhfX2ZpbGVfXyDmjqjlsI7ntZXlsI3ot6/lvpHvvIzoiIcgY3dkIOeEoemXnO+8ie+8i3N0YXRpY191cmxfcGF0aD1cIi9zdGF0aWNcIu+8m+aooeadv+W8leeUqOmbtuaUueWLle+8jOWclueJhy9DU1MvSlMg5oGi5b6pIDIwMCIsInJlYXNvbiI6IuWWruaWh+S7tiBhcHAucHkg6YG35YWlIGNhbXB1cy8g5YyF5b6M77yMRmxhc2sg57y655yB6Z2c5oWL55uu6YyE55qE6Zqx5byP57SE5a6a5aSx5pWI77yb6aGv5byP6IGy5piO5raI6Zmk5bCN5YyF5L2N572u55qE5L6d6LO0IiwiZmlsZXMiOlt7InBhdGgiOiJjYW1wdXMvX19pbml0X18ucHk6OCIsImtpbmQiOiJtb2RpZmllZCIsImNvZGUiOiJhcHAgPSBGbGFzayhcbiAgICBfX25hbWVfXyxcbiAgICBzdGF0aWNfZm9sZGVyPW9zLnBhdGguam9pbihcbiAgICAgICAgb3MucGF0aC5kaXJuYW1lKG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKSksIFwic3RhdGljXCJcbiAgICApLFxuICAgIHN0YXRpY191cmxfcGF0aD1cIi9zdGF0aWNcIixcbikifSx7InBhdGgiOiJ0ZXN0cy90ZXN0X3N0YXRpY19hc3NldHMucHkiLCJraW5kIjoiYWRkZWQiLCJjb2RlIjoiNSDmop3luLjpp5Dlm57mrbjvvJpoZXJvLmpwZyAyMDAg5LiU6Z+/5oeJ6auU6Z2e56m644CBc2l0ZS5jc3MgMjAw44CBYXBwLmpzIDIwMOOAgeS4jeWtmOWcqOizh+a6kCA0MDTjgIFzdGF0aWNfZm9sZGVyIOaMh+WQkemgheebruagueS4lOebrumMhOWtmOWcqO+8iOagueWboOa2iOmZpOaWt+iogO+8iSJ9XX1dLCJ2ZXJpZmljYXRpb24iOlt7ImxhYmVsIjoiQnVpbGRlciDoh6rmqqLvvIhURETvvIkiLCJzdGF0dXMiOiJwYXNzZWQiLCJkZXRhaWwiOiJSRUTvvJpweXRob24gLW0gcHl0ZXN0IHRlc3RzL3Rlc3Rfc3RhdGljX2Fzc2V0cy5weSAtcSDihpIgNCBmYWlsZWQsIDEgcGFzc2Vk77yIMyDos4fmupAgNDA0IOW+qeePvu+8i3N0YXRpY19mb2xkZXIg5oyH5ZCRIGNhbXB1c1xcc3RhdGljIOagueWboOWvpuitie+8ie+8m0dSRUVO77ya5L+u5b6p5b6M5YWo6YePIHB5dGhvbiAtbSBweXRlc3QgLXEg4oaSIDYyIHBhc3NlZCBpbiAzNS4yOXPvvIjljp8gNTcg5YWo5L+d55WZ77yLNSDmlrDlm57mrbjvvInjgILkuK3pgJTkuIDmrKEgMSBmYWlsZWQg54K65ris6Kmm5pyf5pybIGRpcm5hbWUg5bGk5pW4562G6Kqk77yM5L+u5q2j5ris6Kmm5b6M5YWo57ag77yI5a+m54++5pyq6K6K77yJIn0seyJsYWJlbCI6IlJ1bnRpbWUg5qqi5p+lIiwic3RhdHVzIjoicGFzc2VkIiwiZGV0YWlsIjoiY29tZXQgZ3VhcmQgZml4LXN0YXRpYy1hc3NldHMtNDA0IHZlcmlmeSAtLXJlcG9ydCAtLWFwcGx5IC0tY2hlY2tz77yaZXhpdENvZGU9MO+8jHZlcmlmeVJlc3VsdD1wYXNz77yMcGhhc2U9YXJjaGl2Ze+8m29wZW5zcGVjIHZhbGlkYXRl77yadmFsaWTvvJt0YXNrcyAzLzPvvJvmoLnlm6DmtojpmaTlr6bmuKwgYXBwLnN0YXRpY19mb2xkZXI96aCF55uu5qC5IHN0YXRpY++8iOebrumMhOWtmOWcqO+8iSJ9LHsibGFiZWwiOiLnjajnq4vpqZfmlLYiLCJzdGF0dXMiOiJub3QtcnVuIiwiZGV0YWlsIjoicmV2aWV3X21vZGU9b2Zm77yIaG90Zml4IOmgkOiore+8ie+8muWWruiZleani+mAoOWPg+aVuOS9jumiqOmaquS/ruW+qe+8jOecn+WvpiBURETvvIvlhajph4/lm57mrbjvvIvmoLnlm6Dlr6bmuKzlt7Lopobok4vpqZfmlLbvvJvot7PpgY7kvp3mk5roqJjpjITmlrzpqZforYnloLHlkYrjgIJzdGFnaW5nIOmDqOe9suaViOaenOW+heeUqOaItuWQiOS9teW+jCBDSSDpqZforYkifV0sImRpYWdyYW1zIjpbeyJ0eXBlIjoiZmxvdyIsInRpdGxlIjoi6Z2c5oWL6KuL5rGC6Lev5b6R77yI5L+u5b6p5b6M77yJIiwibm9kZXMiOlt7ImlkIjoicmVxIiwibGFiZWwiOiJHRVQgL3N0YXRpYy9pbWcvaGVyby5qcGcifSx7ImlkIjoicm91dGUiLCJsYWJlbCI6IkZsYXNrIHN0YXRpYyDot6/nlLHvvIhzdGF0aWNfdXJsX3BhdGg9L3N0YXRpY++8iSIsImZpbGUiOiJjYW1wdXMvX19pbml0X18ucHk6OCIsImtpbmQiOiJtb2RpZmllZCJ9LHsiaWQiOiJmb2xkZXIiLCJsYWJlbCI6IumgheebruaguSBzdGF0aWMv77yI6aGv5byPIHN0YXRpY19mb2xkZXLvvIkiLCJmaWxlIjoiY2FtcHVzL19faW5pdF9fLnB5OjgiLCJraW5kIjoibW9kaWZpZWQifSx7ImlkIjoib2siLCJsYWJlbCI6IjIwMCDov5Tlm57os4fmupAifV0sImVkZ2VzIjpbeyJmcm9tIjoicmVxIiwidG8iOiJyb3V0ZSJ9LHsiZnJvbSI6InJvdXRlIiwidG8iOiJmb2xkZXIifSx7ImZyb20iOiJmb2xkZXIiLCJ0byI6Im9rIn1dfV19</template></body></html>
