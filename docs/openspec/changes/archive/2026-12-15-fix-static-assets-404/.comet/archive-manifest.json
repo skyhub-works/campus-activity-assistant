@@ -1,0 +1,37 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-hotfix",
+      "version": "2",
+      "hash": "919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce"
+    },
+    "runId": "fix-static-assets-404",
+    "actionId": "fix-static-assets-404:9",
+    "attempt": 1,
+    "inputHash": "b02cd3f00cfffb57308a79e22aa039d8c4aa8a58b7a1a63cc777ad7bab55c9e3",
+    "claimToken": "portable-aed250bac39047ce24eb0ca7c995cfd99bcc0a3da94f95f65f80b6474e65875a"
+  },
+  "activeRef": "docs/openspec/changes/fix-static-assets-404",
+  "archiveRef": "docs/openspec/changes/archive/2026-12-15-fix-static-assets-404",
+  "stateRef": "docs/openspec/changes/archive/2026-12-15-fix-static-assets-404/comet-state.yaml",
+  "paths": [
+    "docs/openspec/changes/archive/2026-12-15-fix-static-assets-404/.comet/archive-requirements.json",
+    "docs/openspec/changes/archive/2026-12-15-fix-static-assets-404/.openspec.yaml",
+    "docs/openspec/changes/archive/2026-12-15-fix-static-assets-404/design.md",
+    "docs/openspec/changes/archive/2026-12-15-fix-static-assets-404/proposal.md",
+    "docs/openspec/changes/archive/2026-12-15-fix-static-assets-404/specs/static-assets/spec.md",
+    "docs/openspec/changes/archive/2026-12-15-fix-static-assets-404/tasks.md",
+    "docs/openspec/changes/archive/2026-12-15-fix-static-assets-404/walkthrough.html",
+    "docs/openspec/specs/static-assets/spec.md"
+  ],
+  "sourcePaths": [
+    "docs/openspec/changes/fix-static-assets-404/.comet/archive-requirements.json",
+    "docs/openspec/changes/fix-static-assets-404/.openspec.yaml",
+    "docs/openspec/changes/fix-static-assets-404/design.md",
+    "docs/openspec/changes/fix-static-assets-404/proposal.md",
+    "docs/openspec/changes/fix-static-assets-404/specs/static-assets/spec.md",
+    "docs/openspec/changes/fix-static-assets-404/tasks.md",
+    "docs/openspec/changes/fix-static-assets-404/walkthrough.html"
+  ]
+}

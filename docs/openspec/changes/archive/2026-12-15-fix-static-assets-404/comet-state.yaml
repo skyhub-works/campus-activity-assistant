@@ -1,0 +1,1533 @@
+# comet-execution: managed-run
+change_id: 2e16cbda-6432-4ccc-9abb-ba20fe41ca9e
+workflow: hotfix
+language: zh-CN
+phase: archive
+context_compression: off
+build_mode: direct
+build_pause: null
+subagent_dispatch: null
+tdd_mode: direct
+review_mode: off
+isolation: current
+verify_mode: light
+auto_transition: true
+base_ref: e8a87e940fb28326286cc6fa2bd64d1d17f89c27
+design_doc: null
+plan: null
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+branch_status: pending
+created_at: 2026-12-15
+verified_at: 2026-12-15
+archive_confirmation: confirmed
+archived: true
+bound_branch: fix/static-assets-404
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: 742cfb5604eccdb68e7859e08ef0344b29d6703e0f1ebed31fc0eba48498aa6d
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: fix-static-assets-404
+    revision: 1
+    workflow:
+      id: comet-classic-hotfix
+      version: "2"
+      hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    definitionHashes:
+      '["comet-classic-hotfix","2"]': 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+    initialStateHash: 6e3908f4962b6f2327da9b786dadce5d911a490ff5556705a7c9e33c74bdfe27
+    input:
+      change: fix-static-assets-404
+      changeDir: docs/openspec/changes/fix-static-assets-404
+      workspaceBaseline:
+        ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: true
+      baseRef: e8a87e940fb28326286cc6fa2bd64d1d17f89c27
+      boundBranch: fix/static-assets-404
+      branchStatus: pending
+      buildMode: direct
+      buildPause: null
+      checkEpoch: 5
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-12-15
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: zh-CN
+      phase: archive
+      plan: null
+      reviewMode: off
+      subagentDispatch: null
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+      verifiedAt: 2026-12-15
+      verifyFailures: 0
+      verifyMode: light
+      verifyResult: pass
+      workflow: hotfix
+    status: running
+    sequence: 10
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-461b1565ea464c2776065cda68454ace653dc9876d33576518b0a8900f61a104
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-static-assets-404:1
+        input:
+          input:
+            change: fix-static-assets-404
+            changeDir: docs/openspec/changes/fix-static-assets-404
+            workspaceBaseline:
+              ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+          outputs: {}
+        inputHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+        outcome:
+          actionId: fix-static-assets-404:1
+          attempt: 1
+          claimToken: portable-461b1565ea464c2776065cda68454ace653dc9876d33576518b0a8900f61a104
+          inputHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+          outcomeId: 6aeaaeb5-ca3e-4fa8-bddf-cff83b672cd8
+          output:
+            event: open-complete
+            requirementsEvidence:
+              ref: docs/openspec/changes/fix-static-assets-404
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 15799149aac17f68637a760893217d52c218d29454eccde00c1b1c842b9f34b9
+            outcomeId: 6aeaaeb5-ca3e-4fa8-bddf-cff83b672cd8
+        reconciliations: []
+        ref: comet-hotfix
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-static-assets-404
+        status: succeeded
+        stepId: hotfix.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: qoder-main-20261215
+          token: portable-4261f1a79e386dda7835b12c9e29ed4b2e2eec1af7d4bcacf65d52c1492072db
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-static-assets-404:3
+        input:
+          input:
+            change: fix-static-assets-404
+            changeDir: docs/openspec/changes/fix-static-assets-404
+            workspaceBaseline:
+              ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+          outputs:
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.open.evidence:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+        inputHash: 3485b9dd7df427dd879690383b5d7f2403305e2069db09d4c7fe727f716d22e9
+        outcome:
+          actionId: fix-static-assets-404:3
+          attempt: 1
+          claimToken: portable-4261f1a79e386dda7835b12c9e29ed4b2e2eec1af7d4bcacf65d52c1492072db
+          inputHash: 3485b9dd7df427dd879690383b5d7f2403305e2069db09d4c7fe727f716d22e9
+          outcomeId: 0a7ded3e-3371-4047-94c4-94399ad5167e
+          output:
+            checks:
+              - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                note: 修復前 4 failed, 1
+                  passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                  均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                  場景通過
+                result: passed
+              - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                  根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層 dirname），修正測試後全綠，實現未變
+                result: passed
+              - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                  campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                  收藏、路由/權限/數據層/模板
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 5008516566b73f0b9604e9672601ae32233da7e16fc4d649995d2565d680ebd1
+            outcomeId: 0a7ded3e-3371-4047-94c4-94399ad5167e
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-static-assets-404
+        status: succeeded
+        stepId: hotfix.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-c54747d04f974c3b18b1cd61ad04da948ccb640a6333262bc8cffa5ac3155783
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-static-assets-404:4
+        input:
+          input:
+            change: fix-static-assets-404
+            changeDir: docs/openspec/changes/fix-static-assets-404
+            workspaceBaseline:
+              ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.open.evidence:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+        inputHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+        outcome:
+          actionId: fix-static-assets-404:4
+          attempt: 1
+          claimToken: portable-c54747d04f974c3b18b1cd61ad04da948ccb640a6333262bc8cffa5ac3155783
+          inputHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+          outcomeId: 20aa5330-3350-4bfc-9033-79dd9ffdf945
+          output:
+            checks:
+              - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                  campus\static（根因）
+                result: passed
+              - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                  層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                result: passed
+              - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                  3/3
+                result: passed
+              - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                  Issue#2 收藏/路由/權限/數據層/模板
+                result: passed
+              - name: 獨立最終集成審查
+                note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                  TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4f18c67bec4dd5f52bb336d266f536aa80a9339af4d2a2d53dfbd2fdf2f04364
+            outcomeId: 20aa5330-3350-4bfc-9033-79dd9ffdf945
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-static-assets-404
+        status: succeeded
+        stepId: hotfix.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-d24ad21738d068e80fed4ce72713e625fc7730de8c84c6231218d10256cab558
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-static-assets-404:6
+        input:
+          input:
+            change: fix-static-assets-404
+            changeDir: docs/openspec/changes/fix-static-assets-404
+            workspaceBaseline:
+              ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+          outputs:
+            hotfix.build.execute:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.open.evidence:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.verify.report.evidence:
+              contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+              ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+            hotfix.verify.run:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        inputHash: b074c26f2e20a2826c8dc1e1d051f7dc689c8e740b4695939983c9fd5dec20b0
+        outcome:
+          actionId: fix-static-assets-404:6
+          attempt: 1
+          claimToken: portable-d24ad21738d068e80fed4ce72713e625fc7730de8c84c6231218d10256cab558
+          inputHash: b074c26f2e20a2826c8dc1e1d051f7dc689c8e740b4695939983c9fd5dec20b0
+          outcomeId: 371db74f-216f-41a3-aa7a-107080615798
+          output:
+            summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+              62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+              validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+              archive、static-assets delta spec 同步主 spec；於 fix/static-assets-404
+              分支創建唯一歸檔提交（campus/__init__.py 修復、tests/test_static_assets.py
+              新回歸、docs 流程產物與 walkthrough.html），commit message 含 Fixes
+              #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+              根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+              由用戶下一步指導；不推送。"
+            targetBranch: fix/static-assets-404
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 59502993654485708b7917adb2644bbff4395f181747ffd39eefa6c97cdf8e21
+            outcomeId: 371db74f-216f-41a3-aa7a-107080615798
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-static-assets-404
+        status: succeeded
+        stepId: hotfix.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-fea00cebf0f14ca6d3a1dc65105c65f881ba55ee65e1d4fde8b02d577b75fda0
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-static-assets-404:8
+        input:
+          input:
+            change: fix-static-assets-404
+            changeDir: docs/openspec/changes/fix-static-assets-404
+            workspaceBaseline:
+              ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: fix-static-assets-404
+                  changeDir: docs/openspec/changes/fix-static-assets-404
+                  workspaceBaseline:
+                    ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                      62 passed，原 57 不破壞；根因消除實測 static_folder=項目根
+                      static；openspec validate
+                      valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                      archive、static-assets delta spec 同步主 spec；於
+                      fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                      修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                      walkthrough.html），commit message 含 Fixes
+                      #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                      根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit
+                      後停下匯報，push/PR/merge 由用戶下一步指導；不推送。"
+                    targetBranch: fix/static-assets-404
+            hotfix.archive.prepare:
+              summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+                validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                archive、static-assets delta spec 同步主 spec；於
+                fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                walkthrough.html），commit message 含 Fixes
+                #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+                由用戶下一步指導；不推送。"
+              targetBranch: fix/static-assets-404
+            hotfix.build.execute:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.open.evidence:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.verify.report.evidence:
+              contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+              ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+            hotfix.verify.run:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        inputHash: 66fb6cbc5d1006e67e29fb146eb3ee29da35c1ab53a8819f005e443cc61496bc
+        outcome:
+          actionId: fix-static-assets-404:8
+          attempt: 1
+          claimToken: portable-fea00cebf0f14ca6d3a1dc65105c65f881ba55ee65e1d4fde8b02d577b75fda0
+          inputHash: 66fb6cbc5d1006e67e29fb146eb3ee29da35c1ab53a8819f005e443cc61496bc
+          outcomeId: 589d1169-4b79-4339-89c4-3406b6742bda
+          output:
+            baseCommit: e8a87e940fb28326286cc6fa2bd64d1d17f89c27
+            deliveryAction: local
+            deliveryPaths:
+              - campus/__init__.py
+              - tests/test_static_assets.py
+            targetBranch: fix/static-assets-404
+            verifiedBranch: fix/static-assets-404
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 04c46b1f2afacdfa64d0eeabb567d1c5d0a2f959126100dc33296f271d93daa5
+            outcomeId: 589d1169-4b79-4339-89c4-3406b6742bda
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-static-assets-404
+        status: succeeded
+        stepId: hotfix.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-aed250bac39047ce24eb0ca7c995cfd99bcc0a3da94f95f65f80b6474e65875a
+        executionOrigin:
+          workflow:
+            hash: 919a5c20169cd396011d40bf1a03b9ad444f4b344df269f12bc0cffd327861ce
+            id: comet-classic-hotfix
+            version: "2"
+        id: fix-static-assets-404:9
+        input:
+          input:
+            change: fix-static-assets-404
+            changeDir: docs/openspec/changes/fix-static-assets-404
+            workspaceBaseline:
+              ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: fix-static-assets-404
+                  changeDir: docs/openspec/changes/fix-static-assets-404
+                  workspaceBaseline:
+                    ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                      62 passed，原 57 不破壞；根因消除實測 static_folder=項目根
+                      static；openspec validate
+                      valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                      archive、static-assets delta spec 同步主 spec；於
+                      fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                      修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                      walkthrough.html），commit message 含 Fixes
+                      #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                      根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit
+                      後停下匯報，push/PR/merge 由用戶下一步指導；不推送。"
+                    targetBranch: fix/static-assets-404
+            hotfix.archive.preflight:
+              baseCommit: e8a87e940fb28326286cc6fa2bd64d1d17f89c27
+              deliveryAction: local
+              deliveryPaths:
+                - campus/__init__.py
+                - tests/test_static_assets.py
+              targetBranch: fix/static-assets-404
+              verifiedBranch: fix/static-assets-404
+            hotfix.archive.prepare:
+              summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+                validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                archive、static-assets delta spec 同步主 spec；於
+                fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                walkthrough.html），commit message 含 Fixes
+                #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+                由用戶下一步指導；不推送。"
+              targetBranch: fix/static-assets-404
+            hotfix.build.execute:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.open.evidence:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.verify.report.evidence:
+              contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+              ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+            hotfix.verify.run:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        inputHash: b02cd3f00cfffb57308a79e22aa039d8c4aa8a58b7a1a63cc777ad7bab55c9e3
+        outcome:
+          actionId: fix-static-assets-404:9
+          artifacts: []
+          attempt: 1
+          claimToken: portable-aed250bac39047ce24eb0ca7c995cfd99bcc0a3da94f95f65f80b6474e65875a
+          inputHash: b02cd3f00cfffb57308a79e22aa039d8c4aa8a58b7a1a63cc777ad7bab55c9e3
+          outcomeId: 5b8a3dda-9dda-4cf3-b3f2-8a1ac66b7b1e
+          output:
+            archiveDirectory: docs/openspec/changes/archive/2026-12-15-fix-static-assets-404
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: b4dd0b0efbf99d98bbccea94b57d1d5cddddbc1835e6742234f018238f58e3c9
+            outcomeId: 5b8a3dda-9dda-4cf3-b3f2-8a1ac66b7b1e
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-static-assets-404
+        status: succeeded
+        stepId: hotfix.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: fix-static-assets-404:10
+        input:
+          input:
+            change: fix-static-assets-404
+            changeDir: docs/openspec/changes/fix-static-assets-404
+            workspaceBaseline:
+              ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+          outputs:
+            hotfix.archive.confirm:
+              choice: local
+              proposal:
+                input:
+                  change: fix-static-assets-404
+                  changeDir: docs/openspec/changes/fix-static-assets-404
+                  workspaceBaseline:
+                    ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                      62 passed，原 57 不破壞；根因消除實測 static_folder=項目根
+                      static；openspec validate
+                      valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                      archive、static-assets delta spec 同步主 spec；於
+                      fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                      修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                      walkthrough.html），commit message 含 Fixes
+                      #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                      根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit
+                      後停下匯報，push/PR/merge 由用戶下一步指導；不推送。"
+                    targetBranch: fix/static-assets-404
+            hotfix.archive.execute:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-15-fix-static-assets-404
+            hotfix.archive.preflight:
+              baseCommit: e8a87e940fb28326286cc6fa2bd64d1d17f89c27
+              deliveryAction: local
+              deliveryPaths:
+                - campus/__init__.py
+                - tests/test_static_assets.py
+              targetBranch: fix/static-assets-404
+              verifiedBranch: fix/static-assets-404
+            hotfix.archive.prepare:
+              summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+                validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                archive、static-assets delta spec 同步主 spec；於
+                fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                walkthrough.html），commit message 含 Fixes
+                #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+                由用戶下一步指導；不推送。"
+              targetBranch: fix/static-assets-404
+            hotfix.build.execute:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+            hotfix.open:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.open.evidence:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+            hotfix.verify.report.evidence:
+              contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+              ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+            hotfix.verify.run:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        inputHash: 514099afdfc721e4aa046c70e5c1efdcbb4288704300adb4e52629f91b42ba4e
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: fix-static-assets-404
+        status: pending
+        stepId: hotfix.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      fix-static-assets-404:1:
+        results: {}
+        sequence: 1
+      fix-static-assets-404:10:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: fix-static-assets-404
+                  changeDir: docs/openspec/changes/fix-static-assets-404
+                  workspaceBaseline:
+                    ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                      62 passed，原 57 不破壞；根因消除實測 static_folder=項目根
+                      static；openspec validate
+                      valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                      archive、static-assets delta spec 同步主 spec；於
+                      fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                      修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                      walkthrough.html），commit message 含 Fixes
+                      #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                      根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit
+                      後停下匯報，push/PR/merge 由用戶下一步指導；不推送。"
+                    targetBranch: fix/static-assets-404
+          hotfix.archive.execute:
+            sequence: 9
+            value:
+              archiveDirectory: docs/openspec/changes/archive/2026-12-15-fix-static-assets-404
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: e8a87e940fb28326286cc6fa2bd64d1d17f89c27
+              deliveryAction: local
+              deliveryPaths:
+                - campus/__init__.py
+                - tests/test_static_assets.py
+              targetBranch: fix/static-assets-404
+              verifiedBranch: fix/static-assets-404
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+                validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                archive、static-assets delta spec 同步主 spec；於
+                fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                walkthrough.html），commit message 含 Fixes
+                #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+                由用戶下一步指導；不推送。"
+              targetBranch: fix/static-assets-404
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+              ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        sequence: 10
+      fix-static-assets-404:3:
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+        sequence: 3
+      fix-static-assets-404:4:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+        sequence: 4
+      fix-static-assets-404:6:
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+              ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        sequence: 6
+      fix-static-assets-404:8:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: fix-static-assets-404
+                  changeDir: docs/openspec/changes/fix-static-assets-404
+                  workspaceBaseline:
+                    ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                      62 passed，原 57 不破壞；根因消除實測 static_folder=項目根
+                      static；openspec validate
+                      valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                      archive、static-assets delta spec 同步主 spec；於
+                      fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                      修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                      walkthrough.html），commit message 含 Fixes
+                      #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                      根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit
+                      後停下匯報，push/PR/merge 由用戶下一步指導；不推送。"
+                    targetBranch: fix/static-assets-404
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+                validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                archive、static-assets delta spec 同步主 spec；於
+                fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                walkthrough.html），commit message 含 Fixes
+                #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+                由用戶下一步指導；不推送。"
+              targetBranch: fix/static-assets-404
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+              ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        sequence: 8
+      fix-static-assets-404:9:
+        results:
+          hotfix.archive.confirm:
+            sequence: 7
+            value:
+              choice: local
+              proposal:
+                input:
+                  change: fix-static-assets-404
+                  changeDir: docs/openspec/changes/fix-static-assets-404
+                  workspaceBaseline:
+                    ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+                outputs:
+                  hotfix.archive.prepare:
+                    summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                      62 passed，原 57 不破壞；根因消除實測 static_folder=項目根
+                      static；openspec validate
+                      valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                      archive、static-assets delta spec 同步主 spec；於
+                      fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                      修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                      walkthrough.html），commit message 含 Fixes
+                      #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                      根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit
+                      後停下匯報，push/PR/merge 由用戶下一步指導；不推送。"
+                    targetBranch: fix/static-assets-404
+          hotfix.archive.preflight:
+            sequence: 8
+            value:
+              baseCommit: e8a87e940fb28326286cc6fa2bd64d1d17f89c27
+              deliveryAction: local
+              deliveryPaths:
+                - campus/__init__.py
+                - tests/test_static_assets.py
+              targetBranch: fix/static-assets-404
+              verifiedBranch: fix/static-assets-404
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+                validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                archive、static-assets delta spec 同步主 spec；於
+                fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                walkthrough.html），commit message 含 Fixes
+                #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+                由用戶下一步指導；不推送。"
+              targetBranch: fix/static-assets-404
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+              ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        sequence: 9
+    waits:
+      - id: fix-static-assets-404:7
+        stepId: hotfix.archive.confirm
+        sequence: 7
+        status: resolved
+        proposal:
+          input:
+            change: fix-static-assets-404
+            changeDir: docs/openspec/changes/fix-static-assets-404
+            workspaceBaseline:
+              ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+          outputs:
+            hotfix.archive.prepare:
+              summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+                validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                archive、static-assets delta spec 同步主 spec；於
+                fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                walkthrough.html），commit message 含 Fixes
+                #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+                由用戶下一步指導；不推送。"
+              targetBranch: fix/static-assets-404
+        proposalHash: 3ccea8538c03dffdbcdc395038c55318f3d17d59ed6224d912db93a32b74b035
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results:
+          hotfix.archive.prepare:
+            sequence: 6
+            value:
+              summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+                validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                archive、static-assets delta spec 同步主 spec；於
+                fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                walkthrough.html），commit message 含 Fixes
+                #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+                由用戶下一步指導；不推送。"
+              targetBranch: fix/static-assets-404
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.verify.report.evidence:
+            sequence: 5
+            value:
+              contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+              ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        decision:
+          id: classic-archive-3ccea8538c03dffdbcdc395038c55318f3d17d59ed6224d912db93a32b74b035-local
+          choice: local
+          proposalHash: 3ccea8538c03dffdbcdc395038c55318f3d17d59ed6224d912db93a32b74b035
+    evidenceWaits:
+      - id: fix-static-assets-404:2
+        stepId: hotfix.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+        receipt:
+          ref: docs/openspec/changes/fix-static-assets-404
+          contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+          submissionId: f0d0e270-bd51-412f-b52c-d3b1b7157c4b
+      - id: fix-static-assets-404:5
+        stepId: hotfix.verify.report.evidence
+        sequence: 5
+        kind: classic-verification-report
+        status: resolved
+        results:
+          hotfix.build.execute:
+            sequence: 3
+            value:
+              checks:
+                - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1
+                    passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                    均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404
+                    場景通過
+                  result: passed
+                - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+                  note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                    根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層
+                    dirname），修正測試後全綠，實現未變
+                  result: passed
+                - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+                  note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                    campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                    收藏、路由/權限/數據層/模板
+                  result: passed
+              event: build-complete
+          hotfix.open:
+            sequence: 1
+            value:
+              event: open-complete
+              requirementsEvidence:
+                ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.open.evidence:
+            sequence: 2
+            value:
+              contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+              ref: docs/openspec/changes/fix-static-assets-404
+          hotfix.verify.run:
+            sequence: 4
+            value:
+              checks:
+                - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+                  note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                    campus\static（根因）
+                  result: passed
+                - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+                  note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                    層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+                  result: passed
+                - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+                  note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                    3/3
+                  result: passed
+                - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+                  note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                    Issue#2 收藏/路由/權限/數據層/模板
+                  result: passed
+                - name: 獨立最終集成審查
+                  note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                    TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+                  result: not-run
+              event: verification-ready
+              verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+        receipt:
+          ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+          contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+          submissionId: 305aaf0f-fd97-4d5d-891a-b85ba1a256ec
+    ready: []
+    joins: {}
+    outputs:
+      hotfix.archive.confirm:
+        sequence: 7
+        value:
+          choice: local
+          proposal:
+            input:
+              change: fix-static-assets-404
+              changeDir: docs/openspec/changes/fix-static-assets-404
+              workspaceBaseline:
+                ref: 7a180dbf-1741-47c2-966f-b5e70e5f52d5
+            outputs:
+              hotfix.archive.prepare:
+                summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+                  62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec
+                  validate valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+                  archive、static-assets delta spec 同步主 spec；於
+                  fix/static-assets-404 分支創建唯一歸檔提交（campus/__init__.py
+                  修復、tests/test_static_assets.py 新回歸、docs 流程產物與
+                  walkthrough.html），commit message 含 Fixes
+                  #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+                  根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit
+                  後停下匯報，push/PR/merge 由用戶下一步指導；不推送。"
+                targetBranch: fix/static-assets-404
+      hotfix.archive.execute:
+        sequence: 9
+        value:
+          archiveDirectory: docs/openspec/changes/archive/2026-12-15-fix-static-assets-404
+      hotfix.archive.preflight:
+        sequence: 8
+        value:
+          baseCommit: e8a87e940fb28326286cc6fa2bd64d1d17f89c27
+          deliveryAction: local
+          deliveryPaths:
+            - campus/__init__.py
+            - tests/test_static_assets.py
+          targetBranch: fix/static-assets-404
+          verifiedBranch: fix/static-assets-404
+      hotfix.archive.prepare:
+        sequence: 6
+        value:
+          summary: "fix-static-assets-404（Issue#4/BUG-02）已通過 Verify（TDD RED 4 failed→GREEN
+            62 passed，原 57 不破壞；根因消除實測 static_folder=項目根 static；openspec validate
+            valid；verifyResult=pass）。歸檔影響：OpenSpec change 移入
+            archive、static-assets delta spec 同步主 spec；於 fix/static-assets-404
+            分支創建唯一歸檔提交（campus/__init__.py 修復、tests/test_static_assets.py
+            新回歸、docs 流程產物與 walkthrough.html），commit message 含 Fixes
+            #4。排除：.comet/.qoder/AGENTS.md/.gitignore 托管塊與 OpenSpec
+            根脚手架（工具腳手架）。交付方式 local：用戶明確授權僅本地提交，完成 commit 後停下匯報，push/PR/merge
+            由用戶下一步指導；不推送。"
+          targetBranch: fix/static-assets-404
+      hotfix.build.execute:
+        sequence: 3
+        value:
+          checks:
+            - name: TDD RED：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+              note: 修復前 4 failed, 1
+                passed：/static/img/hero.jpg、/static/css/site.css、/static/js/app.js
+                均 404（缺陷復現）；static_folder 斷言顯示實際指向 campus\static（根因證據）；404 場景通過
+              result: passed
+            - name: TDD GREEN＋全量：python -m pytest -q（.venv，項目根，CI 同款命令）
+              note: 修復後 62 passed in 35.29s＝原 57 條全保留＋新增 5 條靜態回歸（3×200＋1×404＋static_folder
+                根因斷言）；中途一次失敗為測試期望路徑推導筆誤（app.py 在項目根只需一層 dirname），修正測試後全綠，實現未變
+              result: passed
+            - name: 根因消除與範圍核對：python -c 實測 app.static_folder＋git diff --stat
+              note: app.static_folder=D:\my_code\Qoder\Lesson_demo\campus-activity-assistant\static（項目根，目錄存在）；實現改動僅
+                campus/__init__.py（+9/-1 構造參數顯式化）＋新測試文件；未觸碰 Issue#2
+                收藏、路由/權限/數據層/模板
+              result: passed
+          event: build-complete
+      hotfix.open:
+        sequence: 1
+        value:
+          event: open-complete
+          requirementsEvidence:
+            ref: docs/openspec/changes/fix-static-assets-404
+      hotfix.open.evidence:
+        sequence: 2
+        value:
+          contentHash: ce8f7078ccf821035687d38be1c2e73e3a71cc8d395da0bd7bbe7a482818627d
+          ref: docs/openspec/changes/fix-static-assets-404
+      hotfix.verify.report.evidence:
+        sequence: 5
+        value:
+          contentHash: 295c5a4c1983454608a0f56f1be0bdf3f80e4a6159dc8bcea6b5365c994f369b
+          ref: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+      hotfix.verify.run:
+        sequence: 4
+        value:
+          checks:
+            - name: TDD RED 復現：python -m pytest tests/test_static_assets.py -q（.venv，項目根）
+              note: 修復前 4 failed, 1 passed：hero.jpg/site.css/app.js 均 404；static_folder 斷言實證指向
+                campus\static（根因）
+              result: passed
+            - name: 全量回歸：python -m pytest -q（.venv，項目根，CI 同款）
+              note: 62 passed in 35.29s＝原 57 條全保留＋5 條新靜態回歸；中途 1 failed 為測試期望 dirname
+                層數筆誤，修正測試後全綠（實現未變），如實記錄於報告偏差 1
+              result: passed
+            - name: 規格驗證：comet classic openspec -- validate fix-static-assets-404
+              note: valid；static-assets delta 1 需求 3 場景全映射至 tests/test_static_assets.py；tasks
+                3/3
+              result: passed
+            - name: 根因消除＋範圍核對：python -c 實測 static_folder＋git diff --stat
+              note: app.static_folder=項目根 static（存在）；改動僅 campus/__init__.py（+9/-1）＋新測試；未觸碰
+                Issue#2 收藏/路由/權限/數據層/模板
+              result: passed
+            - name: 獨立最終集成審查
+              note: review_mode=off（hotfix 預設）：單處構造參數低風險修復，真實
+                TDD＋全量回歸＋根因實測已覆蓋驗收；跳過依據記錄於報告審查結論節
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-15-fix-static-assets-404-verification.md
+    children: []
+    lineage: []
+  sourceRevision: 16
+  sourceHash: 4c51621477149175f86f9bc9314b8355783a1de7b2461d8c8819a5b05f9d9daf
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 5
